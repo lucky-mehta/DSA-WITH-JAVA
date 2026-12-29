@@ -2,28 +2,28 @@ package TREE;
 
 public class firstImplementation {
   public static class Node {
-    int data; // By default 0
-    Node left; // By default value null
-    Node right; // By default value null
+    int data; // By default zero
+    Node left; // By default null
+    Node right; // By default null
 
     public Node(int data) {
       this.data = data;
     }
-
   }
 
   public static void display(Node root) {
     if (root == null) {
       return;
     }
-    System.out.print(root.data + " -> ");
+
+    System.out.print(root.data + "->");
     if (root.left != null) {
-      System.out.print(root.left.data + ",  ");
+      System.out.print(root.left.data + " ");
     } else {
-      System.out.print("n, ");
+      System.out.print("n");
     }
     if (root.right != null) {
-      System.out.print(root.right.data + " ");
+      System.out.println(root.right.data + " ");
     } else {
       System.out.print("n");
     }
@@ -45,6 +45,5 @@ public class firstImplementation {
     Node e = new Node(11);
     b.right = e;
     display(root);
-
   }
 }

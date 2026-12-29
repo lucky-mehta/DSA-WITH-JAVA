@@ -11,6 +11,33 @@ public class sizeMaxSumHeight {
     }
   }
 
+  public static int height(Node root) {
+    if (root == null || root.left == null && root.right == null) {
+      return 0;
+    }
+    return 1 + Math.max(height(root.left), height(root.right));
+  }
+
+  public static int max(Node root) {
+    if (root == null) {
+      return Integer.MIN_VALUE;
+    }
+    int a = root.data;
+    int b = max(root.left);
+    int c = max(root.right);
+    return Math.max(a, Math.max(b, c));
+  }
+
+  public static int min(Node root) {
+    if (root == null) {
+      return Integer.MAX_VALUE;
+    }
+    int a = root.data;
+    int b = min(root.left);
+    int c = min(root.right);
+    return Math.min(a, Math.min(b, c));
+  }
+
   public static int size(Node root) {
     if (root == null) {
       return 0;
@@ -23,6 +50,13 @@ public class sizeMaxSumHeight {
       return 0;
     }
     return root.data + sum(root.left) + sum(root.right);
+  }
+
+  public static int mul(Node root) {
+    if (root == null) {
+      return 1;
+    }
+    return root.data * mul(root.left) * mul(root.right);
   }
 
   public static void main(String[] args) {
@@ -39,6 +73,9 @@ public class sizeMaxSumHeight {
     b.right = e;
     System.out.println(size(root));
     System.out.println(sum(root));
-
+    System.out.println(max(root));
+    System.out.println(height(root));
+    System.out.println(min(root));
+    System.out.println(mul(root));
   }
 }
